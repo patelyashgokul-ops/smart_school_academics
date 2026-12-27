@@ -50,10 +50,10 @@ class Promotion(models.Model):
             raise UserError(self.env._("Choose a preview in the active company."))
         lock_year(self.section_id.year_id)
         if self.exam_id and (
-            self.exam_id.section_id != self.section_id or self.exam_id.state != "published"
+            self.exam_id.is_quiz or self.exam_id.section_id != self.section_id or self.exam_id.state != "published"
             or self.env["school.exam"].search_count([("replaces_id", "=", self.exam_id.id), ("state", "=", "published")])
         ):
-            raise UserError(self.env._("Select the current published exam for the source section."))
+            raise UserError(self.env._("Select the current published final exam for the source section."))
 
     def action_confirm(self):
         self.ensure_one()

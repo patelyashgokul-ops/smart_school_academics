@@ -13,6 +13,8 @@ class Exam(models.Model):
     _order = "day desc, version desc, id desc"
 
     name = fields.Char(required=True)
+    is_quiz = fields.Boolean(string="Quiz", default=False,
+                             help="Short assessment using the same marks and approval workflow as exams.")
     section_id = ref("section")
     day = fields.Date(required=True)
     subject_ids = fields.One2many("school.exam.subject", "exam_id")
@@ -46,7 +48,7 @@ class Exam(models.Model):
 
     def write(self, vals):
         self._draft()
-        if set(vals) - {"name", "section_id", "day", "subject_ids", "reason"}:
+        if set(vals) - {"name", "section_id", "day", "subject_ids", "reason", "is_quiz"}:
             raise AccessError(self.env._("Use the exam workflow."))
         if self.replaces_id and set(vals) - {"reason"}:
             raise UserError(self.env._("Correction versions retain the original assessment."))
@@ -138,7 +140,7 @@ class Exam(models.Model):
         child = self.search([("replaces_id", "=", self.id)], limit=1)
         if not child:
             child = super(Exam, self.sudo().with_context({}, allowed_company_ids=[self.company_id.id])).create({
-                "name": self.name, "section_id": self.section_id.id, "day": self.day,
+                "name": self.name, "section_id": self.section_id.id, "day": self.day, "is_quiz": self.is_quiz,
                 "replaces_id": self.id, "version": self.version + 1,
                 "subject_ids": [Command.create({"assignment_id": s.assignment_id.id,
                     "maximum": s.maximum, "pass_mark": s.pass_mark}) for s in self.subject_ids],

@@ -1,5 +1,5 @@
 {'name': 'School Academics',
- 'version': '20.0.1.2.0',
+ 'version': '20.0.1.3.1',
  'author': 'Smart School Project',
  'category': 'Education',
  'license': 'OPL-1',
