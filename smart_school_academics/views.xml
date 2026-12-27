@@ -1,0 +1,590 @@
+<odoo>
+  <menuitem id="menu_academics" parent="smart_school_core.menu_school" name="Academics" sequence="20"/>
+  <record id="view_teacher_list" model="ir.ui.view">
+    <field name="name">school.teacher.list</field>
+    <field name="model">school.teacher</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="staff_no"/>
+        <field name="user_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_teacher_form" model="ir.ui.view">
+    <field name="name">school.teacher.form</field>
+    <field name="model">school.teacher</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <div class="alert alert-info" role="alert">Grant Teacher access under Settings before registering an internal user.</div>
+          <group>
+            <group>
+              <field name="staff_no"/>
+            </group>
+            <group>
+              <field name="user_id" readonly="id"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_teacher" model="ir.actions.act_window">
+    <field name="name">Teachers</field>
+    <field name="res_model">school.teacher</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_teacher" parent="menu_academics" action="action_teacher" sequence="5"/>
+  <record id="view_subject_list" model="ir.ui.view">
+    <field name="name">school.subject.list</field>
+    <field name="model">school.subject</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="code"/>
+        <field name="name"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_subject_form" model="ir.ui.view">
+    <field name="name">school.subject.form</field>
+    <field name="model">school.subject</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="code"/>
+            </group>
+            <group>
+              <field name="name"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_subject" model="ir.actions.act_window">
+    <field name="name">Subjects</field>
+    <field name="res_model">school.subject</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_subject" parent="menu_academics" action="action_subject" sequence="10"/>
+  <record id="view_teaching_assignment_list" model="ir.ui.view">
+    <field name="name">school.teaching.assignment.list</field>
+    <field name="model">school.teaching.assignment</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="section_id"/>
+        <field name="subject_id"/>
+        <field name="teacher_id"/>
+        <field name="date_from"/>
+        <field name="date_to"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_teaching_assignment_form" model="ir.ui.view">
+    <field name="name">school.teaching.assignment.form</field>
+    <field name="model">school.teaching.assignment</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="section_id"/>
+              <field name="subject_id"/>
+              <field name="teacher_id"/>
+            </group>
+            <group>
+              <field name="date_from"/>
+              <field name="date_to"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+          <separator string="Weekly periods"/>
+          <field name="slot_ids">
+            <list editable="bottom">
+              <field name="weekday"/>
+              <field name="start_time" widget="float_time"/>
+              <field name="end_time" widget="float_time"/>
+              <field name="room"/>
+            </list>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_teaching_assignment_search" model="ir.ui.view">
+    <field name="name">school.teaching.assignment.search</field>
+    <field name="model">school.teaching.assignment</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="teacher_id"/>
+        <field name="section_id"/>
+        <field name="subject_id"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_teaching_assignment" model="ir.actions.act_window">
+    <field name="name">Teaching assignments</field>
+    <field name="res_model">school.teaching.assignment</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_teaching_assignment" parent="menu_academics" action="action_teaching_assignment" sequence="15"/>
+  <record id="view_slot_list" model="ir.ui.view">
+    <field name="name">school.slot.list</field>
+    <field name="model">school.slot</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="weekday"/>
+        <field name="start_time" widget="float_time"/>
+        <field name="end_time" widget="float_time"/>
+        <field name="assignment_id"/>
+        <field name="room"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_slot_form" model="ir.ui.view">
+    <field name="name">school.slot.form</field>
+    <field name="model">school.slot</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="weekday"/>
+              <field name="start_time" widget="float_time"/>
+              <field name="end_time" widget="float_time"/>
+            </group>
+            <group>
+              <field name="assignment_id"/>
+              <field name="room"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_slot_search" model="ir.ui.view">
+    <field name="name">school.slot.search</field>
+    <field name="model">school.slot</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="section_id"/>
+        <field name="teacher_id"/>
+        <field name="weekday"/>
+        <field name="room"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_slot" model="ir.actions.act_window">
+    <field name="name">Timetable</field>
+    <field name="res_model">school.slot</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_slot" parent="menu_academics" action="action_slot" sequence="20"/>
+  <record id="view_register_list" model="ir.ui.view">
+    <field name="name">school.register.list</field>
+    <field name="model">school.register</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="day"/>
+        <field name="section_id"/>
+        <field name="assignment_id"/>
+        <field name="state"/>
+        <field name="confirmed_by"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_register_form" model="ir.ui.view">
+    <field name="name">school.register.form</field>
+    <field name="model">school.register</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_load" type="object" string="Refresh roster" class="btn-primary" invisible="not id or state != 'draft'"/>
+          <button name="action_confirm" type="object" string="Confirm attendance" class="btn-primary" invisible="not id or state != 'draft'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="alert">Save the day and assignment to load the class. Mark each pupil, then confirm. Excused days are excluded from the percentage.</div>
+          <group>
+            <group>
+              <field name="assignment_id" readonly="id"/>
+              <field name="day" readonly="id"/>
+            </group>
+            <group>
+              <field name="confirmed_by"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+          <field name="line_ids" readonly="state != 'draft'">
+            <list editable="bottom" create="0" delete="0">
+              <field name="pupil"/>
+              <field name="status"/>
+            </list>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_register_search" model="ir.ui.view">
+    <field name="name">school.register.search</field>
+    <field name="model">school.register</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="section_id"/>
+        <field name="day"/>
+        <field name="assignment_id"/>
+        <field name="state"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_register" model="ir.actions.act_window">
+    <field name="name">Daily attendance</field>
+    <field name="res_model">school.register</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_register" parent="menu_academics" action="action_register" sequence="25"/>
+  <record id="view_attendance_correction_list" model="ir.ui.view">
+    <field name="name">school.attendance.correction.list</field>
+    <field name="model">school.attendance.correction</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="line_id"/>
+        <field name="previous"/>
+        <field name="status"/>
+        <field name="reason"/>
+        <field name="create_uid"/>
+        <field name="create_date"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_attendance_correction_form" model="ir.ui.view">
+    <field name="name">school.attendance.correction.form</field>
+    <field name="model">school.attendance.correction</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <div class="alert alert-info" role="alert">Saving a correction changes confirmed attendance and preserves this reason.</div>
+          <group>
+            <group>
+              <field name="line_id" domain="[('state','=','confirmed')]"/>
+              <field name="previous"/>
+              <field name="status"/>
+            </group>
+            <group>
+              <field name="reason"/>
+              <field name="create_uid"/>
+              <field name="create_date"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_attendance_correction" model="ir.actions.act_window">
+    <field name="name">Attendance corrections</field>
+    <field name="res_model">school.attendance.correction</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_attendance_correction" parent="menu_academics" action="action_attendance_correction" sequence="30"/>
+  <record id="view_exam_list" model="ir.ui.view">
+    <field name="name">school.exam.list</field>
+    <field name="model">school.exam</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="section_id"/>
+        <field name="day"/>
+        <field name="version"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_exam_form" model="ir.ui.view">
+    <field name="name">school.exam.form</field>
+    <field name="model">school.exam</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_prepare" type="object" string="Open mark entry" class="btn-primary" invisible="state != 'draft'"/>
+          <button name="action_refresh" type="object" string="Refresh roster" class="btn-primary" invisible="state != 'entry'" groups="smart_school_core.group_principal"/>
+          <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'entry'" groups="smart_school_core.group_principal"/>
+          <button name="action_publish" type="object" string="Publish" class="btn-primary" invisible="state != 'approved'" groups="smart_school_core.group_principal"/>
+          <button name="action_replace" type="object" string="Create correction" class="btn-primary" invisible="state != 'published'" groups="smart_school_core.group_principal"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="name" readonly="state != 'draft' or replaces_id"/>
+              <field name="section_id" readonly="state != 'draft' or replaces_id"/>
+              <field name="day" readonly="state != 'draft' or replaces_id"/>
+              <field name="replaces_id"/>
+            </group>
+            <group>
+              <field name="version"/>
+              <field name="reason" readonly="state != 'draft'"/>
+              <field name="approved_by"/>
+              <field name="published_at"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Subjects">
+              <field name="subject_ids" readonly="state != 'draft' or replaces_id">
+                <list editable="bottom">
+                  <field name="assignment_id" domain="[('section_id','=',parent.section_id)]"/>
+                  <field name="maximum"/>
+                  <field name="pass_mark"/>
+                </list>
+              </field>
+            </page>
+            <page string="Submissions">
+              <field name="mark_ids">
+                <list>
+                  <field name="assignment_id"/>
+                  <field name="pupil"/>
+                  <field name="entry"/>
+                  <field name="submitted"/>
+                  <field name="submitted_by"/>
+                </list>
+              </field>
+            </page>
+            <page string="Report cards">
+              <field name="result_ids">
+                <list>
+                  <field name="pupil"/>
+                  <field name="percentage"/>
+                  <field name="outcome"/>
+                  <field name="published_at"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_exam_search" model="ir.ui.view">
+    <field name="name">school.exam.search</field>
+    <field name="model">school.exam</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="section_id"/>
+        <field name="day"/>
+        <field name="state"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_exam" model="ir.actions.act_window">
+    <field name="name">Examinations</field>
+    <field name="res_model">school.exam</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_exam" parent="menu_academics" action="action_exam" sequence="35"/>
+  <record id="view_mark_list" model="ir.ui.view">
+    <field name="name">school.mark.list</field>
+    <field name="model">school.mark</field>
+    <field name="arch" type="xml">
+      <list editable="bottom" create="0" delete="0">
+        <field name="exam_name"/>
+        <field name="version"/>
+        <field name="assignment_id"/>
+        <field name="pupil"/>
+        <field name="maximum"/>
+        <field name="entry"/>
+        <field name="submitted"/>
+        <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="submitted"/>
+        <button name="action_reopen" type="object" string="Reopen" class="btn-primary" invisible="not submitted"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_mark_form" model="ir.ui.view">
+    <field name="name">school.mark.form</field>
+    <field name="model">school.mark</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="submitted"/>
+          <button name="action_reopen" type="object" string="Reopen" class="btn-primary" invisible="not submitted"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="alert">Enter A for absent, 0 for zero, or a score up to the maximum. Submit each mark before approval.</div>
+          <group>
+            <group>
+              <field name="exam_name"/>
+              <field name="version"/>
+              <field name="day"/>
+              <field name="assignment_id"/>
+              <field name="pupil"/>
+            </group>
+            <group>
+              <field name="maximum"/>
+              <field name="entry" readonly="submitted"/>
+              <field name="submitted"/>
+              <field name="submitted_by"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_mark_search" model="ir.ui.view">
+    <field name="name">school.mark.search</field>
+    <field name="model">school.mark</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="pupil"/>
+        <field name="assignment_id"/>
+        <field name="exam_name"/>
+        <field name="submitted"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_mark" model="ir.actions.act_window">
+    <field name="name">Mark entry</field>
+    <field name="res_model">school.mark</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_mark" parent="menu_academics" action="action_mark" sequence="40"/>
+  <record id="view_result_list" model="ir.ui.view">
+    <field name="name">school.result.list</field>
+    <field name="model">school.result</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="pupil"/>
+        <field name="class_label"/>
+        <field name="exam_id"/>
+        <field name="version"/>
+        <field name="total"/>
+        <field name="maximum"/>
+        <field name="percentage"/>
+        <field name="outcome"/>
+        <field name="published_at"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_result_form" model="ir.ui.view">
+    <field name="name">school.result.form</field>
+    <field name="model">school.result</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <sheet>
+          <div class="alert alert-info" role="alert">Use Print to view the individual subject breakdown and dated report card.</div>
+          <group>
+            <group>
+              <field name="pupil"/>
+              <field name="class_label"/>
+              <field name="roll_no"/>
+              <field name="exam_id"/>
+              <field name="version"/>
+              <field name="total"/>
+            </group>
+            <group>
+              <field name="maximum"/>
+              <field name="percentage"/>
+              <field name="outcome"/>
+              <field name="published_at"/>
+              <field name="published_by"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_result_search" model="ir.ui.view">
+    <field name="name">school.result.search</field>
+    <field name="model">school.result</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="pupil"/>
+        <field name="class_label"/>
+        <field name="exam_id"/>
+        <field name="outcome"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_result" model="ir.actions.act_window">
+    <field name="name">Published report cards</field>
+    <field name="res_model">school.result</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_result" parent="menu_academics" action="action_result" sequence="45"/>
+  <record id="view_promotion_batch_list" model="ir.ui.view">
+    <field name="name">school.promotion.batch.list</field>
+    <field name="model">school.promotion.batch</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="section_id"/>
+        <field name="target_id"/>
+        <field name="exam_id"/>
+        <field name="state"/>
+        <field name="confirmed_at"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_promotion_batch_form" model="ir.ui.view">
+    <field name="name">school.promotion.batch.form</field>
+    <field name="model">school.promotion.batch</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_confirm" type="object" string="Confirm decisions" class="btn-primary" invisible="state != 'draft' or not id" groups="smart_school_core.group_principal"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="alert">Save to preview active pupils. Review balances and seats. Use 0 for automatic rolls. Give a reason for an exception. Clear the target for graduation.</div>
+          <group>
+            <group>
+              <field name="section_id" readonly="id"/>
+              <field name="target_id" readonly="id"/>
+              <field name="exam_id" readonly="id"/>
+            </group>
+            <group>
+              <field name="confirmed_by"/>
+              <field name="confirmed_at"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+          <field name="line_ids" readonly="state != 'draft'">
+            <list editable="bottom" create="0" delete="0">
+              <field name="source_id"/>
+              <field name="eligibility"/>
+              <field name="dues"/>
+              <field name="decision"/>
+              <field name="target_id"/>
+              <field name="available"/>
+              <field name="roll_no"/>
+              <field name="reason"/>
+              <field name="next_id"/>
+            </list>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_promotion_batch" model="ir.actions.act_window">
+    <field name="name">Year-end promotions</field>
+    <field name="res_model">school.promotion.batch</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_promotion_batch" parent="menu_academics" action="action_promotion_batch" sequence="50"/>
+  <record id="attendance_enrollment" model="ir.ui.view">
+    <field name="name">school.enrollment.attendance</field>
+    <field name="model">school.enrollment</field>
+    <field name="inherit_id" ref="smart_school_core.view_enrollment_form"/>
+    <field name="arch" type="xml">
+      <field name="roll_no" position="after">
+        <field name="attendance_summary"/>
+      </field>
+    </field>
+  </record>
+</odoo>

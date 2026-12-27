@@ -1,0 +1,50 @@
+id,name,model_id,group_id/id,operation,domain
+school_year_teacher,year teacher,school.year,smart_school_academics.group_teacher,r,
+school_grade_teacher,grade teacher,school.grade,smart_school_academics.group_teacher,r,
+school_section_teacher,section teacher,school.section,smart_school_academics.group_teacher,r,"[('teaching_ids.teacher_id.user_id', '=', user.id)]"
+school_teacher_school,teacher school,school.teacher,,crud,"[('company_id', 'in', company_ids)]"
+school_teacher_admin,teacher admin,school.teacher,smart_school_core.group_manager,cru,
+school_teacher_head,teacher head,school.teacher,smart_school_core.group_principal,r,
+school_teacher_teacher,teacher teacher,school.teacher,smart_school_academics.group_teacher,r,"[('user_id', '=', user.id)]"
+school_subject_school,subject school,school.subject,,crud,"[('company_id', 'in', company_ids)]"
+school_subject_admin,subject admin,school.subject,smart_school_core.group_manager,cru,
+school_subject_head,subject head,school.subject,smart_school_core.group_principal,r,
+school_subject_teacher,subject teacher,school.subject,smart_school_academics.group_teacher,r,
+school_teaching_assignment_school,teaching.assignment school,school.teaching.assignment,,crud,"[('company_id', 'in', company_ids)]"
+school_teaching_assignment_admin,teaching.assignment admin,school.teaching.assignment,smart_school_core.group_manager,cru,
+school_teaching_assignment_head,teaching.assignment head,school.teaching.assignment,smart_school_core.group_principal,r,
+school_teaching_assignment_teacher,teaching.assignment teacher,school.teaching.assignment,smart_school_academics.group_teacher,r,"[('teacher_id.user_id', '=', user.id)]"
+school_slot_school,slot school,school.slot,,crud,"[('company_id', 'in', company_ids)]"
+school_slot_admin,slot admin,school.slot,smart_school_core.group_manager,crud,
+school_slot_head,slot head,school.slot,smart_school_core.group_principal,r,
+school_slot_teacher,slot teacher,school.slot,smart_school_academics.group_teacher,r,"[('teacher_id.user_id', '=', user.id)]"
+school_register_school,register school,school.register,,crud,"[('company_id', 'in', company_ids)]"
+school_register_admin,register admin,school.register,smart_school_core.group_manager,cru,
+school_register_head,register head,school.register,smart_school_core.group_principal,cru,
+school_register_teacher,register teacher,school.register,smart_school_academics.group_teacher,cru,"[('assignment_id.teacher_id.user_id', '=', user.id)]"
+school_attendance_school,attendance school,school.attendance,,crud,"[('company_id', 'in', company_ids)]"
+school_attendance_admin,attendance admin,school.attendance,smart_school_core.group_manager,ru,
+school_attendance_head,attendance head,school.attendance,smart_school_core.group_principal,ru,
+school_attendance_teacher,attendance teacher,school.attendance,smart_school_academics.group_teacher,ru,"[('register_id.assignment_id.teacher_id.user_id', '=', user.id)]"
+school_attendance_correction_school,attendance.correction school,school.attendance.correction,,crud,"[('company_id', 'in', company_ids)]"
+school_attendance_correction_admin,attendance.correction admin,school.attendance.correction,smart_school_core.group_manager,r,
+school_attendance_correction_head,attendance.correction head,school.attendance.correction,smart_school_core.group_principal,cr,
+school_exam_school,exam school,school.exam,,crud,"[('company_id', 'in', company_ids)]"
+school_exam_admin,exam admin,school.exam,smart_school_core.group_manager,cru,
+school_exam_head,exam head,school.exam,smart_school_core.group_principal,cru,
+school_exam_subject_school,exam.subject school,school.exam.subject,,crud,"[('company_id', 'in', company_ids)]"
+school_exam_subject_admin,exam.subject admin,school.exam.subject,smart_school_core.group_manager,crud,
+school_exam_subject_head,exam.subject head,school.exam.subject,smart_school_core.group_principal,crud,
+school_mark_school,mark school,school.mark,,crud,"[('company_id', 'in', company_ids)]"
+school_mark_admin,mark admin,school.mark,smart_school_core.group_manager,r,
+school_mark_head,mark head,school.mark,smart_school_core.group_principal,r,
+school_mark_teacher,mark teacher,school.mark,smart_school_academics.group_teacher,ru,"[('assignment_id.teacher_id.user_id', '=', user.id)]"
+school_result_school,result school,school.result,,crud,"[('company_id', 'in', company_ids)]"
+school_result_admin,result admin,school.result,smart_school_core.group_manager,r,
+school_result_head,result head,school.result,smart_school_core.group_principal,r,
+school_promotion_batch_school,promotion.batch school,school.promotion.batch,,crud,"[('company_id', 'in', company_ids)]"
+school_promotion_batch_admin,promotion.batch admin,school.promotion.batch,smart_school_core.group_manager,cru,
+school_promotion_batch_head,promotion.batch head,school.promotion.batch,smart_school_core.group_principal,cru,
+school_promotion_line_school,promotion.line school,school.promotion.line,,crud,"[('company_id', 'in', company_ids)]"
+school_promotion_line_admin,promotion.line admin,school.promotion.line,smart_school_core.group_manager,ru,
+school_promotion_line_head,promotion.line head,school.promotion.line,smart_school_core.group_principal,ru,

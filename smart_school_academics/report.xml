@@ -1,0 +1,33 @@
+<odoo>
+  <record id="report_school_card" model="ir.actions.report">
+    <field name="name">School report card</field>
+    <field name="model">school.result</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">smart_school_academics.card</field>
+    <field name="binding_model_id" ref="model_school_result"/>
+  </record>
+  <template id="card">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <p class="text-uppercase text-muted">School report card · Version <span t-field="o.version"/></p>
+            <h2 t-field="o.pupil"/>
+            <p><strong t-field="o.class_label"/> · Roll <span t-field="o.roll_no"/></p>
+            <h4><span t-field="o.exam_id.name"/> · <span t-field="o.exam_id.day"/></h4>
+            <table class="table table-sm table-striped">
+              <thead><tr><th>Subject</th><th>Minimum</th><th>Maximum</th><th>Mark</th><th>Outcome</th></tr></thead>
+              <tbody><tr t-foreach="o.breakdown" t-as="row">
+                <td t-out="row['name']"/><td t-out="row['pass']"/><td t-out="row['max']"/>
+                <td t-out="'Absent' if row['absent'] else row['score']"/>
+                <td t-out="'Pass' if not row['absent'] and row['score'] >= row['pass'] else 'Fail'"/>
+              </tr></tbody>
+            </table>
+            <h3><span t-field="o.total"/> / <span t-field="o.maximum"/> · <span t-field="o.percentage"/>% · <span t-field="o.outcome"/></h3>
+            <p>Published <span t-field="o.published_at"/> · <span t-field="o.published_by"/></p>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>
